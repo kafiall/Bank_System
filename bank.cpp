@@ -379,6 +379,8 @@ void FindClientChoice()
 void PrintMainMenuScreen()
 {
     cout << string(50, '=') << "\n";
+    cout << "\t\t Bank Management System\n";
+    cout << string(50, '=') << "\n";
     cout << "\t[1] Show Client List.\n";
     cout << "\t[2] Add New Client.\n";
     cout << "\t[3] Delete Client.\n";
@@ -431,28 +433,29 @@ void MakeTransaction(enTransactionOptions TransactionOption, vector<sClient>& vC
                 }
 
             char Answer = 'y';
-            cout << "Are You Sure You Want To Perform This Transaction ? [Y]es/[N]o: ";
+            cout << "\nAre You Sure You Want To Perform This Transaction ? [Y]es/[N]o: ";
             cin >> Answer;
     
             TransactionAmount *= TFactor;
 
             if (tolower(Answer) == 'y')
             {
-                for (sClient& C: vClients)
+                for (sClient& C : vClients)
                     if (C.AccountNumber == AccountNumber)
                     {
                         C.AccountBalance += TransactionAmount;
+                        cout << "\n\nDone Successfully. New Balance is: " << C.AccountBalance << "\n";
                         break;
                     }
-                    SaveClientsDataToFile(ClientsFileName, vClients);
-                    LoadClientsDataFromFile(ClientsFileName);
-
+                SaveClientsDataToFile(ClientsFileName, vClients);
+                LoadClientsDataFromFile(ClientsFileName);
             }
+            else
+                cout << "\n\nTransaction Has Been Canceled.\n";
         }
         else
             cout << "Client With [" << AccountNumber << "] Account Number does not exists.\n\n";
     } while (!isFound);
-
 }
 
 void ShowTotalBalances(vector<sClient>& vClients)
@@ -481,9 +484,6 @@ void ShowTotalBalances(vector<sClient>& vClients)
     cout << "\n" << string(78, '_') << "\n\n";
 
     cout << "\t\t\tTotal Balances = " << ShowTotalBalances << "\n";
-
-    cout << "\n\nPress Any Key to Go Back To Transactions Menu";
-    system("pause>0");
 }
 
 void TransactionsMenuSelection(enTransactionOptions TransactionOption)
@@ -528,6 +528,12 @@ void StartTransactions()
         ShowTransactionMenu();
         TMenuChoice = ReadMenuChoice(1, 4);
         TransactionsMenuSelection((enTransactionOptions)TMenuChoice);
+
+        if (TMenuChoice == enTransactionOptions::eMainMenu)
+            continue;
+
+        cout << "\n\nPress Any Key To Go Back To Trasnactions Menu...";
+        system("pause>0");
     }
 }
 
